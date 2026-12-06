@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marque-page</title>
+<meta name="theme-color" content="#e5383b">
+<meta name="description" content="Ma collection de mangas et de livres : marque-pages, tomes manquants, envies.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-6-4.5L6 22z"/></svg>
+    <span id="appTitle">Marque-page</span>
+  </div>
+  <button id="btnSettings" class="icon-btn" aria-label="Réglages">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+  </button>
+</header>
+
+<main id="view" aria-live="polite"><p class="loading">Chargement…</p></main>
+
+<button id="fab" class="fab" aria-label="Scanner un livre">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>
+  <span>Scanner</span>
+</button>
+
+<nav class="tabs" aria-label="Sections">
+  <button data-tab="lectures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-6-4.5L6 22z"/></svg><span>Lectures</span></button>
+  <button data-tab="collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h3v16H5a1 1 0 0 1-1-1ZM8 4h4v16H8zM13.5 5.2l3.4-.9 3.6 13.6-3.4.9z"/></svg><span>Collection</span></button>
+  <button data-tab="manquants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h5v16H4zM15 4h5v16h-5z"/><path d="M11 9.5h2M11 12h2M11 14.5h2" stroke-dasharray="1 1"/></svg><span>Manquants</span><b class="badge" id="bMiss" hidden></b></button>
+  <button data-tab="envies"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"/></svg><span>Envies</span><b class="badge" id="bWish" hidden></b></button>
+</nav>
+
+<!-- Connexion -->
+<section id="auth" class="auth" hidden>
+  <div class="auth-card">
+    <svg class="auth-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12v20l-6-4.5L6 22z"/></svg>
+    <h1>Marque-page</h1>
+    <p class="muted">Ta collection, tes lectures en cours et tes envies, sur tous tes appareils.</p>
+    <form id="authForm">
+      <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+      <label>Mot de passe<input name="password" type="password" autocomplete="current-password" minlength="6" required></label>
+      <button class="btn wide" type="submit">Se connecter</button>
+      <button class="btn wide ghost" type="button" id="btnSignup">Créer un compte</button>
+      <p id="authMsg" class="muted center"></p>
+    </form>
+  </div>
+</section>
+
+<!-- Fiche livre -->
+<dialog id="dlgBook" class="sheet">
+  <form id="bookForm">
+    <header class="sheet-h">
+      <h2 id="bookH">Nouveau livre</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fermer">✕</button>
+    </header>
+    <fieldset id="bookFs">
+      <div class="book-top">
+        <div id="bookCover"></div>
+        <div class="seg-stack">
+          <div class="seg" role="radiogroup" aria-label="Où le ranger">
+            <label><input type="radio" name="status" value="owned" checked><span>Collection</span></label>
+            <label><input type="radio" name="status" value="wish"><span>Envie</span></label>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="Type">
+            <label><input type="radio" name="kind" value="manga" checked><span>Manga</span></label>
+            <label><input type="radio" name="kind" value="livre"><span>Livre</span></label>
+          </div>
+        </div>
+      </div>
+      <label>Titre<input name="title" required></label>
+      <label>Auteur(s)<input name="authors"></label>
+      <div class="grid2">
+        <label>Série<input name="series" list="seriesList" placeholder="ex. One Piece"></label>
+        <label>Tome<input name="volume" type="number" inputmode="numeric" min="0" max="999"></label>
+      </div>
+      <div class="grid2">
+        <label>Lecture
+          <select name="reading">
+            <option value="to_read">À lire</option>
+            <option value="reading">En cours</option>
+            <option value="read">Lu</option>
+          </select>
+        </label>
+        <label>Pages<input name="page_count" type="number" inputmode="numeric" min="0"></label>
+      </div>
+      <label>Page actuelle<input name="current_page" type="number" inputmode="numeric" min="0"></label>
+      <label>Note<textarea name="note" rows="2" placeholder="Une phrase, un passage, un avis…"></textarea></label>
+      <details>
+        <summary>Plus</summary>
+        <label>ISBN<input name="isbn" inputmode="numeric"></label>
+        <label>Lien de la couverture<input name="cover_url" type="url" placeholder="https://…"></label>
+      </details>
+    </fieldset>
+    <footer class="sheet-f">
+      <button type="button" class="btn ghost danger" id="btnDelete">Supprimer</button>
+      <button type="submit" class="btn" id="btnSave">Enregistrer</button>
+    </footer>
+  </form>
+</dialog>
+<datalist id="seriesList"></datalist>
+
+<!-- Scanner -->
+<dialog id="dlgScan" class="scan">
+  <div class="scan-v">
+    <video id="scanVideo" playsinline muted></video>
+    <div class="scan-frame"><i></i></div>
+  </div>
+  <p id="scanMsg">Vise le code-barres au dos du livre</p>
+  <div class="scan-act">
+    <button type="button" class="btn ghost light" id="btnTypeIsbn">Taper l’ISBN</button>
+    <button type="button" class="btn ghost light" id="btnManual">Sans code-barres</button>
+    <button type="button" class="btn light" data-close>Fermer</button>
+  </div>
+</dialog>
+
+<!-- ISBN manuel -->
+<dialog id="dlgIsbn" class="sheet small">
+  <form id="isbnForm">
+    <header class="sheet-h"><h2>Taper l’ISBN</h2><button type="button" class="icon-btn" data-close aria-label="Fermer">✕</button></header>
+    <label>Les 10 ou 13 chiffres sous le code-barres<input name="isbn" inputmode="numeric" autocomplete="off" required></label>
+    <footer class="sheet-f"><span></span><button class="btn" type="submit">Rechercher</button></footer>
+  </form>
+</dialog>
+
+<!-- Marque-page -->
+<dialog id="dlgPage" class="sheet small">
+  <form id="pageForm">
+    <header class="sheet-h"><h2 id="pageH">Marque-page</h2><button type="button" class="icon-btn" data-close aria-label="Fermer">✕</button></header>
+    <div class="page-big">
+      <button type="button" class="step" data-step="-1" aria-label="Page précédente">−</button>
+      <input name="current_page" type="number" inputmode="numeric" min="0" aria-label="Page actuelle">
+      <button type="button" class="step" data-step="1" aria-label="Page suivante">+</button>
+    </div>
+    <div class="chips center">
+      <button type="button" class="chip" data-step="10">+10</button>
+      <button type="button" class="chip" data-step="25">+25</button>
+      <button type="button" class="chip" data-step="50">+50</button>
+    </div>
+    <label>Nombre de pages<input name="page_count" type="number" inputmode="numeric" min="0"></label>
+    <label>Note<textarea name="note" rows="2"></textarea></label>
+    <footer class="sheet-f">
+      <button type="button" class="btn ghost" id="btnFinish">Terminé</button>
+      <button type="submit" class="btn">Poser le marque-page</button>
+    </footer>
+  </form>
+</dialog>
+
+<!-- Réglages -->
+<dialog id="dlgSettings" class="sheet">
+  <header class="sheet-h"><h2>Réglages</h2><button type="button" class="icon-btn" data-close aria-label="Fermer">✕</button></header>
+  <div id="settingsBody"></div>
+</dialog>
+
+<div id="toast" role="status" popover="manual"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
